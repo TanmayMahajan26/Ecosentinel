@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EcoSentinel — Coastal Command</title>
+  <meta name="description" content="AI-powered environmental intelligence dashboard — 9 autonomous agents monitoring 8 Indian coastal zones"/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌊</text></svg>"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <script src="mock_data.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- ═══ SIDEBAR ═══ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-brand">
+      <div class="sb-logo">
+        <div class="sonar-ring"></div>
+        <span class="sb-logo-icon">🌊</span>
+      </div>
+      <div class="sb-brand-text">
+        <span class="sb-name">ECOSENTINEL</span>
+        <span class="sb-sub">COASTAL COMMAND</span>
+      </div>
+      <button class="sb-toggle" id="sb-toggle" onclick="toggleSidebar()"><i data-lucide="panel-left-close"></i></button>
+    </div>
+
+    <div class="sb-status" id="nav-status">
+      <span class="status-dot"></span>
+      <span class="status-text">Connecting…</span>
+    </div>
+
+    <nav class="sb-nav">
+      <div class="sb-section-label">OPERATIONS</div>
+      <button class="sb-item active" data-tab="dashboard">
+        <i data-lucide="radar"></i>
+        <span>Overview</span>
+        <div class="sb-active-bar"></div>
+      </button>
+      <button class="sb-item" data-tab="alerts">
+        <i data-lucide="alert-triangle"></i>
+        <span>Threat Feed</span>
+        <span class="sb-badge" id="sb-alert-count">0</span>
+      </button>
+      <button class="sb-item" data-tab="incidents">
+        <i data-lucide="file-warning"></i>
+        <span>Incidents</span>
+      </button>
+
+      <div class="sb-section-label">INTELLIGENCE</div>
+      <button class="sb-item" data-tab="chat">
+        <i data-lucide="brain"></i>
+        <span>AI Nexus</span>
+      </button>
+      <button class="sb-item" data-tab="simulation">
+        <i data-lucide="atom"></i>
+        <span>War Room</span>
+      </button>
+      <button class="sb-item" data-tab="logs">
+        <i data-lucide="scroll-text"></i>
+        <span>Agent Feed</span>
+      </button>
+    </nav>
+
+    <div class="sb-footer">
+      <a href="index.html" class="sb-foot-link"><i data-lucide="globe"></i> <span>Landing</span></a>
+      <a href="javascript:void(0)" onclick="toast('API Documentation is available in the main distribution folder.')" class="sb-foot-link"><i data-lucide="code-2"></i> <span>API Docs</span></a>
+    </div>
+  </aside>
+
+  <!-- ═══ MAIN CONTENT ═══ -->
+  <main class="main-content" id="main-content">
+
+    <!-- ═══ DASHBOARD / OVERVIEW ═══ -->
+    <div class="page active" id="page-dashboard">
+      <div class="page-head">
+        <div class="page-title-row">
+          <h1 class="tactical-title">MISSION <span class="title-accent">CONTROL</span></h1>
+          <button class="btn-tactical" onclick="loadDashboard()"><span class="btn-pulse"></span> REFRESH INTEL</button>
+        </div>
+        <p class="tactical-sub">// COASTAL INTELLIGENCE GRID // 8 ZONES MONITORED // 9 AGENTS ACTIVE</p>
+      </div>
+
+      <!-- Stat Cards Row -->
+      <div class="stats-row" id="stats-row">
+        <div class="stat-card grad-blue"><div class="stat-icon-bg"><i data-lucide="target"></i></div><div class="stat-val">—</div><div class="stat-lbl">Loading…</div></div>
+      </div>
+
+      <!-- System Health Gauges -->
+      <div class="gauge-panel" id="gauge-panel">
+        <div class="panel-header">
+          <div class="panel-title"><i data-lucide="heart-pulse"></i> SYSTEM VITALS</div>
+          <div class="gauge-legend">
+            <div class="leg-item"><span class="leg-dot" style="background:#00f0ff"></span> Nominal</div>
+            <div class="leg-item"><span class="leg-dot" style="background:#ffb800"></span> Caution</div>
+            <div class="leg-item"><span class="leg-dot" style="background:#ff2d55"></span> Critical</div>
+          </div>
+        </div>
+        <div class="gauge-container" id="system-gauges"></div>
+      </div>
+
+      <!-- Zones -->
+      <div class="panel-header" style="margin-top:32px">
+        <div class="panel-title"><i data-lucide="map"></i> ZONE MATRIX</div>
+        <span class="panel-sub">Click a zone for deep intelligence</span>
+      </div>
+      <div class="zone-grid" id="zone-grid"><div class="loader"><div class="loader-sonar"></div> Scanning zones…</div></div>
+
+      <!-- Split: Chart + Intel -->
+      <div class="split-row">
+        <div class="chart-panel" id="trend-chart-panel">
+          <div class="panel-header">
+            <div class="panel-title"><i data-lucide="activity"></i> SIGNAL INTERCEPT</div>
+            <div class="chart-legend">
+              <div class="legend-item"><span class="legend-dot" style="background:#ffb800"></span> SST</div>
+              <div class="legend-item"><span class="legend-dot" style="background:#00f0ff"></span> Chl-a</div>
+              <div class="legend-item"><span class="legend-dot" style="background:#7c5cfc"></span> Wind</div>
+            </div>
+          </div>
+          <div class="trend-grid" id="trend-charts-container"><div class="loader"><div class="loader-sonar"></div> Acquiring signal…</div></div>
+        </div>
+        <div class="intel-col">
+          <div class="panel-header"><div class="panel-title"><i data-lucide="radio"></i> INTEL BRIEFING</div></div>
+          <div id="dash-briefing"><div class="loader"><div class="loader-sonar"></div> Composing…</div></div>
+          <div class="panel-header" style="margin-top:16px"><div class="panel-title"><i data-lucide="siren"></i> LATEST THREATS</div></div>
+          <div id="dash-alerts"><div class="loader"><div class="loader-sonar"></div> Scanning…</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ ZONE DETAIL ═══ -->
+    <div class="page" id="page-zone-detail">
+      <button class="btn-back" onclick="switchTab('dashboard')"><i data-lucide="arrow-left"></i> RETURN TO OVERVIEW</button>
+      <div id="zone-detail-content"><div class="loader"><div class="loader-sonar"></div> Loading zone intelligence…</div></div>
+    </div>
+
+    <!-- ═══ ALERTS / THREAT FEED ═══ -->
+    <div class="page" id="page-alerts">
+      <div class="page-head">
+        <h1 class="tactical-title">THREAT <span class="title-accent">FEED</span></h1>
+        <p class="tactical-sub">// PRIORITY-RANKED ALERTS // ML-SCORED SEVERITY // HUMAN-IN-LOOP FEEDBACK</p>
+      </div>
+      <div id="alerts-list"><div class="loader"><div class="loader-sonar"></div> Loading threat feed…</div></div>
+    </div>
+
+    <!-- ═══ INCIDENTS ═══ -->
+    <div class="page" id="page-incidents">
+      <div class="page-head">
+        <h1 class="tactical-title">INCIDENT <span class="title-accent">REPORTS</span></h1>
+        <p class="tactical-sub">// FULL DIAGNOSTIC CHAIN // TIMELINE ANALYSIS // ECONOMIC PROJECTIONS</p>
+      </div>
+      <div id="incidents-controls"><div class="loader"><div class="loader-sonar"></div> Loading…</div></div>
+      <div id="incident-report"></div>
+    </div>
+
+    <!-- ═══ AI CHAT / NEXUS ═══ -->
+    <div class="page" id="page-chat">
+      <div class="page-head">
+        <h1 class="tactical-title">AI <span class="title-accent">NEXUS</span></h1>
+        <p class="tactical-sub">// NATURAL LANGUAGE INTERFACE // FULL-SPECTRUM ANALYSIS ENGINE</p>
+      </div>
+      <div class="chat-box">
+        <div class="chat-messages" id="chat-messages">
+          <div class="chat-msg assistant">
+            <div class="chat-avatar">🤖</div>
+            <div class="chat-bubble">
+              <div class="chat-sender">SENTINEL_AI</div>
+              Welcome, Commander. I have access to all 8 coastal zones, the latest satellite readings, and our anomaly detection engine. How can I assist your analysis?
+              <div class="chat-meta"><span>● System Online</span><span>● 9 Agents Connected</span></div>
+            </div>
+          </div>
+        </div>
+        <form class="chat-form" id="chat-form" onsubmit="handleChat(event)">
+          <div class="chat-input-wrap">
+            <span class="chat-prompt">&gt;</span>
+            <input type="text" id="chat-input" placeholder="Query the intelligence network…" autocomplete="off"/>
+          </div>
+          <button type="submit" class="btn-send"><i data-lucide="send"></i> TRANSMIT</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ═══ SIMULATION / WAR ROOM ═══ -->
+    <div class="page" id="page-simulation">
+      <div class="page-head">
+        <h1 class="tactical-title">WAR <span class="title-accent">ROOM</span></h1>
+        <p class="tactical-sub">// WHAT-IF SCENARIO ENGINE // CASCADING RISK PROJECTIONS</p>
+      </div>
+      <div class="sim-form-card">
+        <div class="panel-header"><div class="panel-title"><i data-lucide="crosshair"></i> SCENARIO PARAMETERS</div></div>
+        <div class="sim-row">
+          <label class="sim-label">TARGET ZONE
+            <select id="sim-zone"><option value="">Loading zones…</option></select>
+          </label>
+        </div>
+        <div class="sim-params">
+          <label class="sim-label">SST (°C) <input id="sim-sst" type="number" step="0.1" placeholder="32.5"/></label>
+          <label class="sim-label">CHLOROPHYLL (mg/m³) <input id="sim-chl" type="number" step="0.1" placeholder="8.5"/></label>
+          <label class="sim-label">WIND SPEED (m/s) <input id="sim-wind" type="number" step="0.1" placeholder="15.0"/></label>
+          <label class="sim-label">pH LEVEL <input id="sim-ph" type="number" step="0.01" placeholder="7.8"/></label>
+          <label class="sim-label">TURBIDITY (NTU) <input id="sim-turb" type="number" step="0.1" placeholder="12.0"/></label>
+        </div>
+        <button class="btn-tactical execute" onclick="runSimulation()"><span class="btn-pulse"></span> EXECUTE SIMULATION →</button>
+      </div>
+      <div id="sim-results"></div>
+    </div>
+
+    <!-- ═══ AGENT LOGS ═══ -->
+    <div class="page" id="page-logs">
+      <div class="page-head">
+        <h1 class="tactical-title">AGENT <span class="title-accent">FEED</span></h1>
+        <p class="tactical-sub">// REAL-TIME AGENT TELEMETRY // 9 AUTONOMOUS NODES // COLOR-CODED ORIGIN</p>
+      </div>
+      <div id="logs-content"><div class="loader"><div class="loader-sonar"></div> Intercepting agent feed…</div></div>
+    </div>
+  </main>
+
+  <div id="toast-container"></div>
+
+  <script src="app.js"></script>
+  <style>
+    .demo-modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(5, 8, 16, 0.9); z-index: 9999; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(8px); animation: fadeIn 0.4s ease; }
+    .demo-modal-content { background: #0b1120; border: 1px solid #e8c95a; padding: 32px; border-radius: 12px; max-width: 450px; text-align: center; box-shadow: 0 0 40px rgba(232, 201, 90, 0.2); }
+    .demo-modal-header { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 16px; }
+    .demo-modal-header h2 { font-family: 'Orbitron', sans-serif; font-size: 1.2rem; color: #e8c95a; margin: 0; letter-spacing: 1px; }
+    .demo-modal-content p { color: #94a3b8; font-size: 0.95rem; line-height: 1.6; margin-bottom: 24px; padding: 0 10px; }
+    .demo-timer-container { margin-bottom: 24px; position: relative; padding: 0 20px; }
+    .demo-timer-bar { height: 4px; background: rgba(255,255,255,0.05); border-radius: 2px; overflow: hidden; margin-bottom: 8px; }
+    #demo-timer-fill { height: 100%; background: #e8c95a; width: 100%; transition: width 0.1s linear; }
+    #demo-timer-text { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: #e8c95a; opacity: 0.8; }
+    .demo-modal-close { background: #e8c95a; color: #000; border: none; padding: 10px 24px; border-radius: 4px; font-weight: 700; cursor: pointer; font-family: 'Inter', sans-serif; font-size: 0.85rem; transition: transform 0.2s; }
+    .demo-modal-close:hover { transform: scale(1.05); }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  </style>
+  <script>
+    (function() {
+      if (window.MOCK_DATA) {
+        const modal = document.createElement('div');
+        modal.className = 'demo-modal-overlay';
+        modal.id = 'demo-modal';
+        modal.innerHTML = `
+          <div class="demo-modal-content">
+            <div class="demo-modal-header"><h2>DEMO / MOCK MODE ACTIVE</h2></div>
+            <p>You are viewing a high-fidelity static simulation of EcoSentinel. For the fully functional agent-driven experience (Live ML Anomaly Detection & AI Reasoning), please run the repository on your local project environment.</p>
+            <div class="demo-timer-container">
+              <div class="demo-timer-bar"><div id="demo-timer-fill"></div></div>
+              <span id="demo-timer-text">Dismissing in 10s...</span>
+            </div>
+            <button onclick="document.getElementById('demo-modal').remove()" class="demo-modal-close">ENTER SIMULATION</button>
+          </div>
+        `;
+        document.body.appendChild(modal);
+        let timeLeft = 10;
+        const fill = document.getElementById('demo-timer-fill');
+        const text = document.getElementById('demo-timer-text');
+        const interval = setInterval(() => {
+          timeLeft -= 0.1;
+          if (fill) fill.style.width = (Math.max(0, timeLeft) / 10 * 100) + '%';
+          if (text) {
+            if (timeLeft > 0) text.textContent = 'Please read carefully (' + Math.ceil(timeLeft) + 's)';
+            else {
+              text.textContent = 'Ready to proceed.';
+              clearInterval(interval);
+            }
+          }
+        }, 100);
+      }
+    })();
+  </script>
+</body>
+</html>

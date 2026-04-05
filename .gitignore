@@ -1,0 +1,45 @@
+# EcoSentinel Unified Repository Gitignore
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+venv/
+env/
+.venv/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# ML Models
+data/models/*.pkl
+
+# IDE & Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Deployment & Temporary
+node_modules/
+.vercel
+.agents/
+.python-version
+skills-lock.json
