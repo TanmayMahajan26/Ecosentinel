@@ -1,11 +1,10 @@
 <div align="center">
 
-  <h1>🌍 EcoSentinel — AI Environmental Intelligence</h1>
-  <p><b>An Autonomous 9-Agent Geospatial Intelligence Engine for Coastal Environmental Monitoring</b></p>
+  <h1>🌍 EcoSentinel — Geospatial Monitoring & Decision Support Engine</h1>
+  <p><b>An Autonomous 9-Module Intelligence Pipeline for Coastal Environmental Analytics</b></p>
 
   <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
   <img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" />
-  <img src="https://img.shields.io/badge/Gemini_AI-4285F4?style=for-the-badge&logo=google&logoColor=white" alt="Gemini" />
   <img src="https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite" />
   <img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge" alt="License" />
 
@@ -13,257 +12,139 @@
 
 ---
 
-## 📋 Overview
+## 📋 Technical Overview
 
-EcoSentinel is a **full-stack AI-powered environmental monitoring platform** that autonomously ingests satellite data, detects anomalies using ML, and delivers actionable intelligence for **8 Indian coastal zones** — spanning the Arabian Sea, Bay of Bengal, and Indian Ocean.
+EcoSentinel is a **full-stack environmental monitoring and decision-support system** designed to automate the ingestion, analysis, and interpretation of coastal geospatial data. It provides high-fidelity oversight for **8 critical Indian coastal zones**, leveraging STL decomposition and predictive analytic models to identify ecological anomalies in real-time.
 
-The system runs **9 specialized AI agents** that work together in a pipeline: from raw data ingestion → anomaly detection → root cause analysis → cascade prediction → economic impact estimation → natural language briefings.
+The system orchestrates a **Unified 9-Module Pipeline** that processes raw data from global telemetry sources (NOAA, open-Meteo, OpenAQ, NASA) into actionable policy intelligence and risk assessments.
 
-### Key Features
+### Core Capabilities
 
-| Feature | Description |
-|---------|-------------|
-| 🔬 **ML Anomaly Detection** | STL Decomposition + Isolation Forest on 90-day rolling baselines |
-| 🧠 **9 Autonomous Agents** | Data, Analysis, Decision, Memory, Intelligence, Cascade, Impact, Explanation, Telegram |
-| 🧪 **What-If Simulation** | Inject hypothetical stressors and visualize cascading environmental risks |
-| 🔍 **Root Cause Analysis** | Probabilistic attribution of anomaly drivers |
-| 💰 **Economic Impact Engine** | Damage estimation in ₹ Crore across fishing, shipping, and tourism sectors |
-| 🔗 **Cascade Prediction** | Cross-zone propagation modeling using ocean current adjacency |
-| 🌐 **Multilingual Briefings** | AI-generated summaries in 10+ Indian languages via Gemini |
-| 📱 **Telegram Integration** | Bi-directional bot for remote alerting and queries |
-| 🧬 **Adaptive Self-Correction** | Memory Agent recalibrates sensitivity based on operator feedback |
-| ⏱️ **Time-to-Risk Warnings** | Early warning system predicting when parameters will reach critical thresholds |
+| Capability | Technical Description |
+|------------|-----------------------|
+| 🔬 **Predictive Analytics** | Seasonal-Trend Decomposition (STL) + Isolation Forest on 90-day rolling baselines |
+| 🧠 **Autonomous Modules** | 9 Specialized logic threads for Data, Analysis, Decision, Memory, Impact, and more |
+| 🧪 **Scenario Simulation** | Interactive "What-If" engine for visualizing risk propagation and ecological collapse |
+| 🔍 **Probabilistic Attribution** | Automatic root cause analysis of environmental anomalies |
+| 💰 **Economic Impact Engine** | Quantified damage estimation in ₹ Crore for fishing, shipping, and tourism |
+| 🔗 **Cascade Modeling** | Cross-zone propagate analysis based on oceanic current adjacency |
+| 🌐 **Contextual Briefings** | Narrated intelligence summaries generated via Natural Language Inference |
+| 🧬 **Adaptive Recalibration** | Memory-based threshold adjustment based on operator validation feedback |
 
 ---
 
-## 🏗️ Architecture
+## 🏗️ System Architecture
+
+EcoSentinel's architecture is built on a modular "Blackboard" pattern, where specialized logic modules interact through a shared data state (SQLite/PostgreSQL).
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│                    DATA LAYER                                │
+│                    DATA INGESTION                           │
 │  ┌──────────────────┐    ┌──────────────────┐               │
-│  │  Data Agent       │    │  Live Data Agent  │               │
-│  │  90-day synthetic │    │  NOAA · Open-Meteo │               │
-│  │  baseline         │    │  OpenAQ · NASA     │               │
+│  │ Synthesis Module  │    │ Live Ingest Module│               │
+│  │ 90-day baseline   │    │ NOAA · Open-Meteo │               │
+│  │ generation        │    │ OpenAQ · NASA     │               │
 │  └────────┬─────────┘    └────────┬─────────┘               │
 │           └────────────┬──────────┘                          │
-├────────────────────────┼────────────────────────────────────┤
-│                  ANALYSIS LAYER                              │
+│                  ANALYSIS ENGINE                             │
 │           ┌────────────▼─────────────┐                       │
-│           │    Analysis Agent         │                       │
-│           │  STL → Isolation Forest   │                       │
+│           │    Analytic Module        │                       │
+│           │  STL → Anomaly Profiling  │                       │
 │           │  → Holt-Winters Forecast  │                       │
 │           └────────────┬─────────────┘                       │
-├────────────────────────┼────────────────────────────────────┤
-│               CORE INTELLIGENCE                              │
+│               INTELLIGENCE CORE                              │
 │  ┌─────────────┐ ┌────▼────────┐ ┌──────────────┐          │
-│  │ Memory Agent │ │Decision Agent│ │ Impact Agent  │          │
-│  │ Self-correct │ │ 4D Scoring   │ │ ₹ Estimation  │          │
+│  │ Memory Module │ │Decision Core │ │ Impact Module │          │
+│  │ Self-tuning   │ │ 4D Scoring   │ │ Economic Calc │          │
 │  └─────────────┘ └─────────────┘ └──────────────┘          │
-├─────────────────────────────────────────────────────────────┤
 │                  DISTRIBUTION                                │
 │  ┌──────────────┐ ┌───────────────┐ ┌────────────────┐     │
-│  │ Cascade Agent │ │ Intel Agent    │ │ Explanation    │     │
-│  │ Zone spread   │ │ Root cause/sim │ │ Agent (Gemini) │     │
+│  │ Cascade Logic │ │ Info Interface │ │ Logic Narrative│     │
+│  │ Flow modeling │ │ Root cause/sim │ │ Generation     │     │
 │  └──────────────┘ └───────────────┘ └───────┬────────┘     │
 │                                              │               │
 │                                    ┌─────────▼──────────┐   │
-│                                    │  Telegram Agent     │   │
+│                                    │  Telemetry Bot      │   │
 │                                    └────────────────────┘   │
 └─────────────────────────────────────────────────────────────┘
 ```
 
 ---
 
-## 🚀 Quick Start — Run Locally
+## 🚀 Deployment — Running Locally
 
-### Prerequisites
-
+### 1. Prerequisites
 - **Python 3.10+**
-- **pip** (Python package manager)
-- **Gemini API Key** — free from [Google AI Studio](https://aistudio.google.com/)
+- **Google Cloud Key** — for Natural Language Inference (Gemini)
+- **Telegram Bot Access** — (Optional) for remote telemetry
 
-### 1. Clone the Repository
-
+### 2. Initialization
 ```bash
-git clone https://github.com/TanmayMahajan26/Enviormental-Sentinel-Backend.git
-cd Enviormental-Sentinel-Backend
-```
+# Clone and enter the backend directory
+cd backend
 
-### 2. Install Dependencies
-
-```bash
+# Install dependencies
 pip install -r requirements.txt
-```
 
-### 3. Configure Environment Variables
-
-```bash
+# Configure environment
 cp .env.example .env
 ```
 
-Edit `.env` and add your API keys:
-
-```env
-# Required — for AI Explanation Agent (Gemini LLM briefings & chat)
-GEMINI_API_KEY=your_gemini_api_key_here
-
-# Optional — for Telegram alert delivery
-TELEGRAM_BOT_TOKEN=your_telegram_bot_token
-TELEGRAM_CHAT_ID=your_telegram_chat_id
-
-# Optional — NASA EONET natural events (DEMO_KEY works)
-NASA_API_KEY=DEMO_KEY
-```
-
-> **Note:** The system works fully without Telegram keys. The Gemini key is required for the AI Chat and Briefing features; all other features (anomaly detection, simulations, alerts, etc.) work without it.
-
-### 4. Start the Server
-
+### 3. Startup Engine
 ```bash
 python main.py
 ```
 
-On first launch, the system will:
-1. Generate a **90-day synthetic baseline** for all 8 coastal zones (~19,000 readings)
-2. Train **ML models** (Isolation Forest + Holt-Winters) per zone
-3. Run the first **live data ingestion** from NOAA, Open-Meteo, and OpenAQ
-4. Start the autonomous **agent pipeline**
-
-This takes about **30–60 seconds** on first run.
-
-### 5. Open the Application
-
-| URL | Description |
-|-----|-------------|
-| **http://localhost:8000/** | 🏠 Landing page with project overview |
-| **http://localhost:8000/app** | 📊 Live dashboard with all features |
-| **http://localhost:8000/docs** | 📖 Swagger API documentation (30+ endpoints) |
-| **http://localhost:8000/redoc** | 📚 ReDoc API documentation |
+On initial startup, the engine will:
+1.  **Synthesize Baselines**: Generate 19,000+ data points for 8 zones.
+2.  **Train Predictive Models**: Calibrate Isolation Forests for each zone.
+3.  **Fetch Live Streams**: Parallel ingestion from global telemetry providers.
+4.  **Activate Pipeline**: Enable the autonomous 9-module chain.
 
 ---
 
-## 🖥️ Application Pages
-
-The dashboard at `/app` contains **6 interactive sections**:
-
-| Tab | Features |
-|-----|----------|
-| **Dashboard** | System stats, 8 zone cards with live anomaly scores, priority alerts, AI briefing |
-| **Alerts** | Decision Agent–ranked alerts with ✅ Validated / ❌ False Positive feedback buttons |
-| **Incidents** | Auto-generated structured incident reports (IR-2026-XXXX format) |
-| **AI Chat** | Natural language queries about environmental conditions (powered by Gemini) |
-| **Simulation** | What-If engine: adjust 5 environmental parameters and see cascading impacts |
-| **Agent Logs** | Real-time multi-agent reasoning chain and processing history |
-
----
-
-## 📁 Project Structure
+## 📁 Technical Directory Structure
 
 ```
 .
-├── main.py                 # FastAPI application with 30+ endpoints
-├── config.py               # Configuration and environment variables
-├── database.py             # SQLite ORM with SQLAlchemy
-├── schemas.py              # Pydantic request/response models
-├── scheduler.py            # Background task scheduler
-├── requirements.txt        # Python dependencies
-├── .env.example            # Environment variable template
-│
-├── agents/                 # 9 autonomous AI agents
-│   ├── data_agent.py       # Synthetic baseline data generation
-│   ├── live_data_agent.py  # NOAA, Open-Meteo, OpenAQ ingestion
-│   ├── analysis_agent.py   # STL + Isolation Forest + Holt-Winters
-│   ├── decision_agent.py   # 4D priority scoring & alert suppression
-│   ├── memory_agent.py     # Adaptive sensitivity recalibration
-│   ├── intelligence_agent.py # Root cause, simulation, pattern memory
-│   ├── cascade_agent.py    # Cross-zone propagation prediction
-│   ├── impact_agent.py     # Economic damage estimation
-│   ├── explanation_agent.py # Gemini LLM briefings & multilingual
-│   └── telegram_agent.py   # Telegram bot integration
-│
-├── frontend/               # Static frontend (served by FastAPI)
-│   ├── index.html          # Landing page
-│   ├── dashboard.html      # Live dashboard SPA
-│   ├── style.css           # Dashboard styles
-│   ├── app.js              # Dashboard API client
-│   ├── landing.css         # Landing page styles
-│   └── landing.js          # Landing page scripts
-│
-└── data/                   # Auto-generated at runtime
-    ├── zones.json          # Zone configurations
-    └── models/             # Trained ML models (.pkl)
+├── main.py                 # Core FastAPI Orchestrator
+├── scheduler.py            # Async Task Management
+├── database.py             # Persistent State Layer (SQLAlchemy)
+├── agents/                 # Autonomous Logic Modules
+│   ├── data_agent.py       # Baseline Synthesis
+│   ├── live_data_agent.py  # Telemetry Ingestion
+│   ├── analysis_agent.py   # STL + Predictive Analytics
+│   ├── decision_agent.py   # Risk Priority Scoring (4D)
+│   ├── intelligence_agent.py # Attributed Root Cause & Simulations
+│   └── impact_agent.py     # Economic Damage Estimation
+└── frontend/               # The Dashboard Portal (Compiled Assets)
 ```
 
 ---
 
-## 🔌 API Endpoints (Selection)
+## 🔌 Core API Endpoints
 
-The full API is documented at `/docs`. Key endpoints:
+The complete OpenAPI specification is available at `/docs`.
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| `GET` | `/api/zones` | List all 8 monitored coastal zones |
-| `GET` | `/api/zones/{id}` | Zone detail with latest readings |
-| `GET` | `/api/alerts` | Priority-ranked alerts from Decision Agent |
-| `POST` | `/api/alerts/{id}/feedback` | Submit Validated/False Positive feedback |
-| `GET` | `/api/anomalies` | Detected anomalies with z-scores |
-| `GET` | `/api/forecast/{zone_id}` | 7-day SST forecast with confidence intervals |
-| `GET` | `/api/rootcause/{zone_id}` | Probabilistic root cause analysis |
-| `GET` | `/api/cascade/{zone_id}` | Cross-zone propagation predictions |
-| `GET` | `/api/economic-impact/{zone_id}` | Economic damage in ₹ Crore |
-| `GET` | `/api/time-to-risk/{zone_id}` | Early warning time estimates |
-| `POST` | `/api/simulate` | What-If simulation engine |
-| `GET` | `/api/briefing` | AI-generated executive summary |
-| `POST` | `/api/chat` | Natural language environmental queries |
-| `GET` | `/api/agent-logs` | Multi-agent reasoning chain |
-| `GET` | `/api/incident-report/{alert_id}` | Structured incident report |
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/zones` | `GET` | Catalog of monitored coastal zones |
+| `/api/alerts`| `GET` | Risk-prioritized alerts from the Decision Core |
+| `/api/forecast` | `GET` | 7-day predictive environmental modeling |
+| `/api/simulate` | `POST`| High-fidelity ecological stress simulation |
+| `/api/briefing` | `GET` | Contextual narrative of system status |
 
 ---
 
-## 🛠️ Tech Stack
-
-| Layer | Technology |
-|-------|-----------|
-| **Backend** | Python, FastAPI, Uvicorn |
-| **Database** | SQLite (local) / PostgreSQL (production) |
-| **ML/AI** | scikit-learn (Isolation Forest), statsmodels (STL, Holt-Winters) |
-| **LLM** | Google Gemini (Explanation Agent) |
-| **Frontend** | Vanilla HTML/CSS/JS with glassmorphism design |
-| **Data Sources** | NOAA ERDDAP, Open-Meteo, OpenAQ, NASA EONET |
-| **Alerting** | Telegram Bot API |
-
----
-
-## 📊 Data Sources
-
-All data sources are **free and require no API keys**:
-
-| Source | Data | Frequency |
-|--------|------|-----------|
-| [NOAA ERDDAP](https://coastwatch.pfeg.noaa.gov/erddap/) | Sea Surface Temperature, Chlorophyll-a | Every 6 hours |
-| [Open-Meteo](https://open-meteo.com/) | Wind speed, weather conditions | Every 6 hours |
-| [OpenAQ](https://openaq.org/) | PM2.5 air quality | Every 6 hours |
-| [NASA EONET](https://eonet.gsfc.nasa.gov/) | Natural events (wildfires, storms) | Every 6 hours |
-
----
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
----
-
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
+## 🛠️ Technology Stack
+- **Engine**: Python, FastAPI
+- **Persistence**: SQLite (Local) / PostgreSQL (Cloud)
+- **Analytics**: Scikit-Learn, Statsmodels, Pandas
+- **Logic Narrative**: Natural Language Inference Engine (Google Gemini)
+- **Design System**: High-Fidelity Vanilla HTML/CSS with Glassmorphism principles
 
 ---
 
 <div align="center">
-  <p><b>Built for the IEEE CS S.P.I.T Challenge | Empowering Environmental Policy through Cognitive AI 🌍</b></p>
+  <p><b>EcoSentinel — High-Fidelity Coastal Governance through Predictive Intelligence 🌊</b></p>
 </div>
